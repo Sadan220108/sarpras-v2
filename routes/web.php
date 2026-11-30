@@ -31,6 +31,6 @@ Route::middleware('auth')->group(function () {
 
     // Admin: hanya mengelola pengguna
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::resource('users', UserController::class)->except(['show']);
     });
 });

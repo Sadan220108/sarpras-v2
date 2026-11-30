@@ -6,6 +6,7 @@
     <title>@yield('title', 'Dashboard') - Pengajuan SarPras</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/tema-nsc.css') }}?v={{ @filemtime(public_path('css/tema-nsc.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/animasi.css') }}?v={{ @filemtime(public_path('css/animasi.css')) }}">
     <link rel="icon" type="image/png" href="{{ asset('img/logo-kampus.png') }}">
 </head>
 <body>
@@ -13,7 +14,7 @@
 <div class="shell">
     <header class="side">
         <div class="brand">
-            <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+            <span class="mark logo"><img src="{{ asset('img/logo-kampus.png') }}" alt="Logo NSC"></span>
             <span>SarPras<small>Pengajuan Sarana dan Prasarana</small></span>
         </div>
         <nav>
@@ -40,6 +41,9 @@
         @if (session('sukses'))
             <div class="flash">{{ session('sukses') }}</div>
         @endif
+        @if (session('error'))
+            <div class="alert">{{ session('error') }}</div>
+        @endif
         @yield('content')
     </main>
 </div>
@@ -51,6 +55,40 @@ document.addEventListener('click',function(e){
     s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
     b.appendChild(s); setTimeout(function(){s.remove()},750);
 });
+
+// Navbar: mengecil jadi logo saat di-scroll, melebar lagi di bagian atas halaman
+(function(){
+    var side=document.querySelector('.side'); if(!side) return;
+    var ticking=false;
+    function cek(){
+        var y=window.scrollY;
+        if(y>60) side.classList.add('mengecil');
+        else if(y<20) side.classList.remove('mengecil');
+        ticking=false;
+    }
+    window.addEventListener('scroll',function(){
+        if(!ticking){ ticking=true; requestAnimationFrame(cek); }
+    },{passive:true});
+    cek();
+})();
+
+// Transisi keluar sebelum pindah halaman
+(function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('click',function(e){
+        var a=e.target.closest('a[href]');
+        if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+        if(a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('data-bs-toggle')) return;
+        var u=new URL(a.href,location.href);
+        if(u.origin!==location.origin) return;
+        if(u.pathname===location.pathname&&u.search===location.search) return;
+        e.preventDefault();
+        document.body.classList.add('leaving');
+        setTimeout(function(){location.href=a.href},180);
+    });
+    // Tombol Back/Forward: pastikan halaman tidak tertinggal transparan
+    window.addEventListener('pageshow',function(e){ if(e.persisted) document.body.classList.remove('leaving'); });
+})();
 </script>
 </body>
 </html>

@@ -21,7 +21,26 @@
         .nama { display: block; font-weight: bold; text-decoration: underline; min-height: 1.2em; }
         .noprint { text-align: center; padding: 10px; font-family: sans-serif; }
         .noprint button { padding: 8px 18px; font-size: 14px; }
-        @media print { body { background: #fff; } .page { margin: 0; width: auto; min-height: 0; padding: 0; } .noprint { display: none; } }
+
+        /* Halaman 2: dua berita acara digabung atas-bawah */
+        .gabung .bagian { height: 120mm; box-sizing: border-box; overflow: hidden; margin: 0 -18mm; padding: 0 18mm; }
+        .gabung .bagian.atas { border-bottom: 3px solid #000; padding-bottom: 4mm; }
+        .gabung .bagian.bawah { display: flex; flex-direction: column; justify-content: center; }
+        .gabung h2 { font-size: 12pt; margin-bottom: 8px; }
+        .gabung p { margin: 5px 0; font-size: 11pt; }
+        .gabung .ttd { margin-top: 8px; }
+        .gabung .ttd td { padding: 3px 4px 6px; font-size: 11pt; }
+        .gabung .ttd.tiga td { width: 33%; }
+        .gabung .ruang { height: 38px; }
+
+        @page { size: A4 portrait; margin: 12mm; }
+        @media print {
+            body { background: #fff; }
+            .page { margin: 0; width: auto; min-height: 0; padding: 0; }
+            .gabung .bagian { height: 133mm; margin: 0 -12mm; padding-left: 12mm; padding-right: 12mm; }
+            .gabung .bagian.bawah { height: 138mm; }
+            .noprint { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -111,52 +130,54 @@
     </table>
 </div>
 
-{{-- Halaman 2: Berita Acara Kerusakan (dibuat pemohon) --}}
-<div class="page">
-    <h2>BERITA ACARA KERUSAKAN SARANA DAN PRASARANA</h2>
-    <table class="t">
-        <tr><td style="width:30%">Jenis</td><td>Sarana/Prasarana</td></tr>
-        <tr><td>Nama SarPras</td><td>{{ $baris->pluck('nama')->implode(', ') }}</td></tr>
-        <tr><td>Jumlah</td><td>{{ $baris->sum('jumlah') }}</td></tr>
-    </table>
-    <p>Bahwa Sarana/Prasarana yang disebutkan di atas mengalami kerusakan sebagai berikut:</p>
-    <table class="t">
-        <tr><th>Nama</th><th>Jumlah</th><th>Keterangan/Kerusakan</th></tr>
-        @foreach ($baris as $b)
-            <tr><td style="text-align:center">{{ $b['nama'] }}</td><td style="text-align:center">{{ $b['jumlah'] }}</td><td style="text-align:center">{{ $b['ket'] }}</td></tr>
-        @endforeach
-    </table>
-    <p>Memerlukan perbaikan/pergantian.</p>
-    <p>Demikian berita acara ini saya laporkan, atas perhatiannya terima kasih.</p>
-    <p>{{ $kota }}, {{ $tglSurat }}</p>
-    <table class="ttd">
-        <tr>
-            {!! $pemohonBlok !!}
-            {!! $blok('Koordinator Sarana dan Prasarana', 'koordinator') !!}
-        </tr>
-    </table>
-</div>
+{{-- Halaman 2: Berita Acara Kerusakan (atas) + Berita Acara Survey (bawah) --}}
+<div class="page gabung">
 
-{{-- Halaman 3: Berita Acara Survey (diisi Koordinator SarPras) --}}
-<div class="page">
-    <h2>BERITA ACARA SURVEY KERUSAKAN SARANA DAN PRASARANA</h2>
-    <table class="t">
-        <tr><td style="width:30%">Jenis</td><td>Sarana/Prasarana</td></tr>
-        <tr><td>Nama SarPras</td><td>{{ $baris->pluck('nama')->implode(', ') }}</td></tr>
-        <tr><td>Jumlah</td><td>{{ $baris->sum('jumlah') }}</td></tr>
-    </table>
-    <p>Bahwa barang yang disebutkan di atas benar mengalami kerusakan, sehingga memerlukan perbaikan/pergantian.</p>
-    <p>{{ $kota }}, {{ $tglSurat }}</p>
-    <table class="ttd">
-        <tr>
-            {!! $blok('Koordinator Sarana dan Prasarana', 'koordinator') !!}
-            {!! $blok('Mengetahui,<br>Kepala BAUK', 'kepala_bauk') !!}
-        </tr>
-        <tr>
-            {!! $blok('Menyetujui,<br>Asisten Direktur II', 'asisten_direktur') !!}
-            <td></td>
-        </tr>
-    </table>
+    {{-- ATAS: Berita Acara Kerusakan (dibuat pemohon) --}}
+    <div class="bagian atas">
+        <h2>BERITA ACARA KERUSAKAN SARANA DAN PRASARANA</h2>
+        <table class="t">
+            <tr><td style="width:30%">Jenis</td><td>Sarana/Prasarana</td></tr>
+            <tr><td>Nama SarPras</td><td>{{ $baris->pluck('nama')->implode(', ') }}</td></tr>
+            <tr><td>Jumlah</td><td>{{ $baris->sum('jumlah') }}</td></tr>
+        </table>
+        <p>Bahwa Sarana/Prasarana yang disebutkan di atas mengalami kerusakan sebagai berikut:</p>
+        <table class="t">
+            <tr><th>Nama</th><th>Jumlah</th><th>Keterangan/Kerusakan</th></tr>
+            @foreach ($baris as $b)
+                <tr><td style="text-align:center">{{ $b['nama'] }}</td><td style="text-align:center">{{ $b['jumlah'] }}</td><td style="text-align:center">{{ $b['ket'] }}</td></tr>
+            @endforeach
+        </table>
+        <p>Memerlukan perbaikan/pergantian.</p>
+        <p>Demikian berita acara ini saya laporkan, atas perhatiannya terima kasih.</p>
+        <p>{{ $kota }}, {{ $tglSurat }}</p>
+        <table class="ttd">
+            <tr>
+                {!! $pemohonBlok !!}
+                {!! $blok('Koordinator Sarana dan Prasarana', 'koordinator') !!}
+            </tr>
+        </table>
+    </div>
+
+    {{-- BAWAH: Berita Acara Survey (diisi Koordinator SarPras) --}}
+    <div class="bagian bawah">
+        <h2>BERITA ACARA SURVEY KERUSAKAN SARANA DAN PRASARANA</h2>
+        <table class="t">
+            <tr><td style="width:30%">Jenis</td><td>Sarana/Prasarana</td></tr>
+            <tr><td>Nama SarPras</td><td>{{ $baris->pluck('nama')->implode(', ') }}</td></tr>
+            <tr><td>Jumlah</td><td>{{ $baris->sum('jumlah') }}</td></tr>
+        </table>
+        <p>Bahwa barang yang disebutkan di atas benar mengalami kerusakan, sehingga memerlukan perbaikan/pergantian.</p>
+        <p>{{ $kota }}, {{ $tglSurat }}</p>
+        <table class="ttd tiga">
+            <tr>
+                {!! $blok('Koordinator Sarana dan Prasarana', 'koordinator') !!}
+                {!! $blok('Mengetahui,<br>Kepala BAUK', 'kepala_bauk') !!}
+                {!! $blok('Menyetujui,<br>Asisten Direktur II', 'asisten_direktur') !!}
+            </tr>
+        </table>
+    </div>
+
 </div>
 </body>
 </html>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -65,5 +66,28 @@ class UserController extends Controller
         $user->update($data);
 
         return redirect()->route('admin.users.index')->with('sukses', 'Akun diperbarui.');
+    }
+
+    public function destroy(User $user)
+    {
+        // Admin tidak boleh menghapus akunnya sendiri
+        if ($user->id === auth()->id()) {
+            return back()->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
+        }
+
+        // Selalu sisakan minimal satu admin
+        if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 1) {
+            return back()->with('error', 'Admin terakhir tidak boleh dihapus.');
+        }
+
+        try {
+            $user->delete();
+        } catch (QueryException $e) {
+            // Terjadi jika akun masih dipakai data lain (mis. pengajuan) lewat foreign key
+            return back()->with('error', 'Akun ini tidak bisa dihapus karena masih memiliki data pengajuan.');
+        }
+
+        return redirect()->route('admin.users.index')
+            ->with('sukses', 'Akun '.$user->name.' berhasil dihapus.');
     }
 }

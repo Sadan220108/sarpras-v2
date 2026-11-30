@@ -1,0 +1,79 @@
+/* Transisi halaman SarPras: semua elemen isi turun dari atas ke posisinya.
+   - Saat dibuka: isi .main, kartu statistik, tab, dan baris tabel turun bergantian.
+   - Saat pindah halaman: isi .main memudar sambil turun (kelas .leaving dipasang oleh script di layout).
+   Navbar ikut turun saat dibuka dan memudar saat keluar (tanpa bergeser agar tidak menghentak).
+   Mati otomatis jika sistem pengguna mengaktifkan "kurangi gerakan". */
+
+/* Cegah halaman bergeser ke samping saat scrollbar muncul/hilang antar halaman */
+html { scrollbar-gutter: stable; }
+
+/* Navbar mengecil menjadi logo saja saat halaman di-scroll (kelas .mengecil diatur script di layout).
+   Diarahkan kursor atau difokus keyboard, navbar melebar lagi. */
+.side { overflow: hidden; }
+.side nav, .me, .brand > span:not(.mark) { transition: opacity .25s ease; }
+
+.side.mengecil:not(:hover):not(:focus-within) {
+    width: 62px; max-width: 62px; height: 62px; min-height: 62px;
+    padding: 9px; gap: 0; border-radius: 999px; flex-wrap: nowrap;
+    margin-left: calc((100% - 62px) / 2);
+}
+.side.mengecil:not(:hover):not(:focus-within) nav,
+.side.mengecil:not(:hover):not(:focus-within) .me,
+.side.mengecil:not(:hover):not(:focus-within) .brand > span:not(.mark) { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes turun { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Navbar */
+    .side { animation: turun .6s cubic-bezier(.2, .8, .2, 1) backwards; transition: opacity .18s ease, width .45s cubic-bezier(.22, 1, .36, 1), max-width .45s cubic-bezier(.22, 1, .36, 1), min-height .45s cubic-bezier(.22, 1, .36, 1), padding .45s cubic-bezier(.22, 1, .36, 1), margin-left .45s cubic-bezier(.22, 1, .36, 1), gap .45s cubic-bezier(.22, 1, .36, 1); }
+    body.leaving .side { opacity: 0; }
+
+    /* Blok utama di dalam halaman */
+    .main > * { animation: turun .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .main > *:nth-child(2) { animation-delay: .08s; }
+    .main > *:nth-child(3) { animation-delay: .16s; }
+    .main > *:nth-child(4) { animation-delay: .24s; }
+    .main > *:nth-child(5) { animation-delay: .32s; }
+    .main > *:nth-child(n+6) { animation-delay: .40s; }
+
+    /* Kartu statistik di dashboard */
+    .stats .card { animation: turun .65s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .stats .card:nth-child(1) { animation-delay: .12s; }
+    .stats .card:nth-child(2) { animation-delay: .22s; }
+    .stats .card:nth-child(3) { animation-delay: .32s; }
+    .stats .card:nth-child(n+4) { animation-delay: .42s; }
+
+    /* Tab filter */
+    .tabs a { animation: turun .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .tabs a:nth-child(1) { animation-delay: .15s; }
+    .tabs a:nth-child(2) { animation-delay: .21s; }
+    .tabs a:nth-child(3) { animation-delay: .27s; }
+    .tabs a:nth-child(4) { animation-delay: .33s; }
+    .tabs a:nth-child(n+5) { animation-delay: .39s; }
+
+    /* Kolom form (grid .g) dan kotak baris item */
+    .g > *, .rowbox { animation: turun .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .g > *:nth-child(1) { animation-delay: .15s; }
+    .g > *:nth-child(2) { animation-delay: .20s; }
+    .g > *:nth-child(3) { animation-delay: .25s; }
+    .g > *:nth-child(4) { animation-delay: .30s; }
+    .g > *:nth-child(5) { animation-delay: .35s; }
+    .g > *:nth-child(n+6) { animation-delay: .40s; }
+
+    /* Baris tabel turun satu per satu */
+    .tbl tr { animation: turun .5s ease-out backwards; animation-delay: .5s; }
+    .tbl tr:nth-child(1) { animation-delay: .25s; }
+    .tbl tr:nth-child(2) { animation-delay: .29s; }
+    .tbl tr:nth-child(3) { animation-delay: .33s; }
+    .tbl tr:nth-child(4) { animation-delay: .37s; }
+    .tbl tr:nth-child(5) { animation-delay: .41s; }
+    .tbl tr:nth-child(6) { animation-delay: .45s; }
+    .tbl tr:nth-child(7) { animation-delay: .49s; }
+    .tbl tr:nth-child(8) { animation-delay: .53s; }
+    .tbl tr:nth-child(9) { animation-delay: .57s; }
+    .tbl tr:nth-child(10) { animation-delay: .61s; }
+
+    /* Saat pindah halaman: isi memudar sambil turun, navbar diam */
+    .main { transition: opacity .18s ease, transform .18s ease; }
+    body.leaving .main { opacity: 0; transform: translateY(10px); }
+}

@@ -15,7 +15,17 @@
                 <td>{{ $roles[$u->role] ?? $u->role }}</td>
                 <td>{{ $u->jabatan }}</td>
                 <td>{{ $u->unit }}</td>
-                <td class="aksi"><a class="link" href="{{ route('admin.users.edit', $u) }}">Ubah</a></td>
+                <td class="aksi">
+                    <a class="link" href="{{ route('admin.users.edit', $u) }}">Ubah</a>
+                    @if ($u->id !== auth()->id())
+                        <form method="POST" action="{{ route('admin.users.destroy', $u) }}"
+                              onsubmit="return confirm('Hapus akun {{ e($u->name) }}? Tindakan ini tidak bisa dibatalkan.')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="link danger">Hapus</button>
+                        </form>
+                    @endif
+                </td>
             </tr>
         @endforeach
     </table>
