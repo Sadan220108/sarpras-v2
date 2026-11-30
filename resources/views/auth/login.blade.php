@@ -12,7 +12,8 @@
 <div class="auth">
     <section class="auth-art">
         <div class="brand">
-            <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+            <span class="mark logo"><img src="{{ asset('img/logo-kampus.png') }}" alt="Logo NSC">
+            </span>
             <span>SarPras<small>Sarana dan Prasarana</small></span>
         </div>
         <div>
