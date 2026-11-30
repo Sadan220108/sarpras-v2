@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -55,7 +56,7 @@ class UserController extends Controller
         ]);
 
         // Admin tidak boleh menurunkan perannya sendiri
-        if ($user->id === auth()->id()) {
+        if ($user->id === Auth::id()) {
             $data['role'] = $user->role;
         }
 
@@ -71,7 +72,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         // Admin tidak boleh menghapus akunnya sendiri
-        if ($user->id === auth()->id()) {
+        if ($user->id === Auth::id()) {
             return back()->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
         }
 
