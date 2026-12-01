@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') - Pengajuan SarPras</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/tema-nsc.css') }}?v={{ @filemtime(public_path('css/tema-nsc.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/animasi.css') }}?v={{ @filemtime(public_path('css/animasi.css')) }}">
     <link rel="icon" type="image/png" href="{{ asset('img/logo-kampus.png') }}">
@@ -60,6 +60,7 @@ document.addEventListener('click',function(e){
 (function(){
     var side=document.querySelector('.side'); if(!side) return;
     var ticking=false;
+    function ukur(){ side.style.setProperty('--sw', side.offsetWidth+'px'); }
     function cek(){
         var y=window.scrollY;
         if(y>60) side.classList.add('mengecil');
@@ -69,6 +70,8 @@ document.addEventListener('click',function(e){
     window.addEventListener('scroll',function(){
         if(!ticking){ ticking=true; requestAnimationFrame(cek); }
     },{passive:true});
+    window.addEventListener('resize',ukur);
+    ukur();
     cek();
 })();
 
