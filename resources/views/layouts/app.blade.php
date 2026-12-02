@@ -93,5 +93,6 @@ document.addEventListener('click',function(e){
     window.addEventListener('pageshow',function(e){ if(e.persisted) document.body.classList.remove('leaving'); });
 })();
 </script>
+<script src="{{ asset('js/label.js') }}" defer></script>
 </body>
 </html>
