@@ -101,7 +101,7 @@
             <tr><td colspan="5" style="text-align:center">-</td></tr>
         @endforelse
     </table>
-    <p class="note">*wajib dilampirkan spesifikasi barang atau link marketplace</p>
+    <p class="note">*wajib dilampirkan spesifikasi barang</p>
 
     <p><b>B. Pengajuan Perbaikan Sarana/Prasarana</b></p>
     <table class="t">
