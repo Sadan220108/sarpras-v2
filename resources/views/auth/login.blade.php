@@ -47,5 +47,6 @@ document.addEventListener('click',function(e){
     b.appendChild(s); setTimeout(function(){s.remove()},750);
 });
 </script>
+<script src="{{ asset('js/label.js') }}" defer></script>
 </body>
 </html>
